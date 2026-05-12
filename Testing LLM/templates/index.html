@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>AI Klasifikasi Desa</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>AI KLASIFIKASI DOKUMEN DESA</h1>
+
+      <form method="POST">
+        <textarea
+          name="dokumen"
+          placeholder="Masukkan teks dokumen desa..."
+          required
+        ></textarea>
+
+        <button type="submit">KLASIFIKASI</button>
+      </form>
+
+      {% if hasil %}
+
+      <div class="hasil">
+        <h2>Hasil Klasifikasi</h2>
+
+        <p
+          class="{% if hasil == 'SENSITIF' %} sensitif {% elif hasil == 'UMUM' %} umum {% endif %}"
+        >
+          {{ hasil }}
+        </p>
+      </div>
+
+      {% endif %}
+    </div>
+  </body>
+</html>
